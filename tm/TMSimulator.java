@@ -32,18 +32,29 @@ public class TMSimulator {
             }
         }
 
-        //test to check table
-        for (int i = 0; i < table.length - 1; i++) {
-            for (int j = 0; j < table[i].length; j++) {
-                Transition t = table[i][j];
+//        //test to check table
+//        for (int i = 0; i < table.length - 1; i++) {
+//            for (int j = 0; j < table[i].length; j++) {
+//                Transition t = table[i][j];
+//
+//                System.out.println("State " + i + ", Symbol " + j + " -> Next: " + t.next + ", Write: " + t.write + ", Move: " + t.move);
+//            }
+//        }
+//
+//        String inputString = scanner.nextLine();
+//        System.out.println("The input string is: " + inputString);
+        Map<Integer, Integer> tape = new HashMap<>();
 
-                System.out.println("State " + i + ", Symbol " + j + " -> Next: " + t.next + ", Write: " + t.write + ", Move: " + t.move);
+        if (scanner.hasNextLine()) {
+            //gets the input string from the last line, if blank it is all 0's
+            String input = scanner.nextLine().trim();
+            //put all values onto the tape, input is a string so we need to parse to ints
+            for (int i = 0; i < input.length(); i++) {
+                //gets the numeric value of the character instead of ascii
+                int temp = Character.getNumericValue(input.charAt(i));
+                tape.put(i, temp);
             }
         }
-
-        String inputString = scanner.nextLine();
-        System.out.println("The input string is: " + inputString);
-
 
 
 
