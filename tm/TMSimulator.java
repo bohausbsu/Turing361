@@ -10,7 +10,7 @@ public class TMSimulator {
             System.out.println("Please provide a specifications file.");
         }
 
-        //read all lines from file
+        //scanner to read all lines from file
         Scanner scanner = new Scanner(new File(args[0]));
 
         //delimiter makes commas a seperator
@@ -56,7 +56,78 @@ public class TMSimulator {
             }
         }
 
+        //initializing
+        int currentState = 0;
+        int head = 0;
+        int finalState = numStates - 1;
 
+        int tapeStart = 0;
+        int tapeEnd = 0;
+
+        while (currentState != finalState) {
+            //these are the bounds of where on the tape we have been
+            if (head < tapeStart) {
+                tapeStart = head;
+            }
+
+            if (head > tapeEnd) {
+                tapeEnd = head;
+            }
+
+            //gets the symbol that the head is currently on
+            int currentSymbol;
+            if (tape.containsKey(head)) {
+                currentSymbol = tape.get(head);
+            } else {
+                currentSymbol = 0;
+            }
+
+            //gets the transition info
+            Transition transition = table[currentState][currentSymbol];
+
+            //rd, wr, and move
+            tape.put(head, transition.write);
+            currentState = transition.next;
+
+            //move L or R
+            if (transition.move == 'R') {
+                head++;
+            } else {
+                head--;
+            }
+        }
+
+        //moves head to the correct spot
+        if (head < tapeStart) {
+            tapeStart = head;
+        }
+
+        if (head > tapeEnd) {
+            tapeEnd = head;
+        }
+
+        String output = "";
+        int outputLength = 0;
+        int sum = 0;
+
+        // adds each symbol on the tape to the string and prints
+        for (int i = tapeStart; i <= tapeEnd; i++) {
+            int symbol;
+
+            if (tape.containsKey(i)) {
+                symbol = tape.get(i);
+            } else {
+                symbol = 0;
+            }
+
+            sum += symbol;
+            output = output + symbol;
+            outputLength++;
+        }
+
+        System.out.println(output);
+        //System.out.println("output length: " + outputLength);
+        //System.out.println("sum of symbols: " + sum);
 
 
     }
