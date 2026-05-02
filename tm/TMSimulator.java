@@ -3,6 +3,13 @@ package tm;
 import java.util.*;
 import java.io.*;
 
+/**
+ * Simulates a Turing Machine through the command line. Provide a text file
+ * as specification and input.
+ *
+ * @author Piper Worsham
+ * @author Bradlee Borgholthaus
+ */
 public class TMSimulator {
     public static void main(String[] args) throws FileNotFoundException {
         // makes sure we get a test file
@@ -32,17 +39,6 @@ public class TMSimulator {
             }
         }
 
-//        //test to check table
-//        for (int i = 0; i < table.length - 1; i++) {
-//            for (int j = 0; j < table[i].length; j++) {
-//                Transition t = table[i][j];
-//
-//                System.out.println("State " + i + ", Symbol " + j + " -> Next: " + t.next + ", Write: " + t.write + ", Move: " + t.move);
-//            }
-//        }
-//
-//        String inputString = scanner.nextLine();
-//        System.out.println("The input string is: " + inputString);
         Map<Integer, Integer> tape = new HashMap<>();
 
         if (scanner.hasNextLine()) {
@@ -126,9 +122,6 @@ public class TMSimulator {
         }
 
         System.out.println(output);
-        //System.out.println("output length: " + outputLength);
-        //System.out.println("sum of symbols: " + sum);
-
 
     }
 }
